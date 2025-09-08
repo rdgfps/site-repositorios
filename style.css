@@ -1,0 +1,258 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Poppins:wght@300;400;600&display=swap');
+
+:root {
+    --bg-primary: #1c1c2e; /* Fundo principal escuro */
+    --bg-secondary: #272740; /* Fundo de seção/card um pouco mais claro */
+    --text-light: #e0e0f0; /* Texto claro */
+    --text-dark: #a0a0b0; /* Texto secundário */
+    --accent-blue: #00bcd4; /* Azul ciano para destaque principal */
+    --accent-purple: #9c27b0; /* Roxo para detalhes */
+    --gradient-hero: linear-gradient(45deg, #00bcd4, #9c27b0); /* Gradiente para o hero/título */
+    --gradient-card: linear-gradient(135deg, #272740, #1c1c2e); /* Gradiente para cartões */
+    --border-color: #3f3f60; /* Cor da borda */
+    --shadow-light: rgba(0, 0, 0, 0.3);
+    --shadow-medium: rgba(0, 0, 0, 0.5);
+    --transition-speed: 0.4s ease-in-out;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-light);
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.7;
+    overflow-x: hidden; /* Evita scroll horizontal indesejado */
+}
+
+/* Container principal para centralizar o conteúdo */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+}
+
+/* Header */
+.header {
+    text-align: center;
+    padding: 4rem 0 3rem;
+    background: var(--bg-primary); /* Garante que o fundo seja o primário */
+    position: relative;
+    overflow: hidden; /* Para efeitos de fundo se houver */
+}
+
+.header h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 3.8rem;
+    font-weight: 700;
+    color: transparent; /* Torna o texto transparente */
+    background: var(--gradient-hero); /* Aplica o gradiente como fundo do texto */
+    -webkit-background-clip: text; /* Clipa o fundo ao texto (para webkit) */
+    background-clip: text; /* Clipa o fundo ao texto (padrão) */
+    margin-bottom: 0.8rem;
+    letter-spacing: 2px;
+    text-shadow: 0 0 15px rgba(0, 188, 212, 0.5), 0 0 25px rgba(156, 39, 176, 0.4); /* Brilho nos títulos */
+}
+
+.header p {
+    font-size: 1.3rem;
+    color: var(--text-dark);
+    max-width: 600px;
+    margin: 0.5rem auto 0;
+    font-weight: 300;
+}
+
+/* Seções */
+.about-me, .github-projects {
+    background: var(--bg-secondary);
+    padding: 3rem;
+    margin-bottom: 2.5rem;
+    border-radius: 15px; /* Bordas mais suaves */
+    box-shadow: 0 8px 30px var(--shadow-medium);
+    border: 1px solid var(--border-color);
+    transition: transform var(--transition-speed);
+}
+
+.about-me:hover, .github-projects:hover {
+    transform: translateY(-10px);
+}
+
+h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: var(--accent-blue);
+    margin-top: 0;
+    margin-bottom: 2rem;
+    text-align: center;
+    position: relative;
+}
+
+h2::after { /* Linha de destaque abaixo do título */
+    content: '';
+    display: block;
+    width: 80px;
+    height: 3px;
+    background: var(--gradient-hero);
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+/* Conteúdo do "Sobre Mim" */
+.about-me p {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    margin-bottom: 1rem;
+}
+
+.about-me p strong {
+    color: var(--accent-blue); /* Destaque para palavras-chave */
+}
+
+/* Grid de Projetos */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.project-card {
+    background: var(--gradient-card); /* Gradiente no fundo do cartão */
+    border-radius: 12px;
+    padding: 2rem;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 15px var(--shadow-light);
+    transition: all var(--transition-speed);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.project-card:hover {
+    transform: translateY(-12px) scale(1.02);
+    box-shadow: 0 12px 40px var(--shadow-medium), 0 0 20px rgba(0, 188, 212, 0.4);
+    border-color: var(--accent-blue);
+}
+
+.project-card h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.7rem;
+    margin-top: 0;
+    color: var(--accent-blue);
+    text-shadow: 0 0 8px rgba(0, 188, 212, 0.3);
+    margin-bottom: 0.8rem;
+}
+
+.project-card p {
+    color: var(--text-dark);
+    font-size: 1rem;
+    flex-grow: 1; /* Para que o texto ocupe o espaço disponível */
+}
+
+.project-card p strong {
+    color: var(--accent-purple);
+}
+
+.project-card a {
+    display: inline-block;
+    margin-top: 1.5rem;
+    background: var(--gradient-hero); /* Botão com gradiente */
+    color: white;
+    padding: 0.9rem 2rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all var(--transition-speed);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    border: none;
+}
+
+.project-card a:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3), 0 0 25px rgba(0, 188, 212, 0.6);
+    opacity: 0.9;
+}
+
+/* Links em geral */
+a {
+    color: var(--accent-blue);
+    text-decoration: none;
+    transition: color var(--transition-speed);
+}
+
+a:hover {
+    color: var(--accent-purple);
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 2.5rem 0;
+    border-top: 1px solid var(--border-color);
+    color: var(--text-dark);
+    font-size: 0.9rem;
+    margin-top: 3rem;
+}
+
+.footer a {
+    color: var(--accent-purple);
+    font-weight: 600;
+}
+
+.footer a:hover {
+    color: var(--accent-blue);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .header h1 {
+        font-size: 2.8rem;
+    }
+
+    .header p {
+        font-size: 1.1rem;
+    }
+
+    h2 {
+        font-size: 2rem;
+    }
+
+    .about-me, .github-projects {
+        padding: 2rem;
+    }
+
+    .project-card {
+        padding: 1.5rem;
+    }
+
+    .project-card h3 {
+        font-size: 1.4rem;
+    }
+
+    .container {
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .header h1 {
+        font-size: 2rem;
+    }
+
+    .header p {
+        font-size: 1rem;
+    }
+
+    h2 {
+        font-size: 1.8rem;
+    }
+
+    .about-me, .github-projects {
+        padding: 1.5rem;
+    }
+
+    .project-card {
+        padding: 1.2rem;
+    }
+}
